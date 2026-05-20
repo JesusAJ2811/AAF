@@ -1,0 +1,48 @@
+2026-05-20 01:30:54.198: [INFO] VisibilityChanged: 0
+2026-05-20 01:30:54.296: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-05-20 01:30:54.296: [INFO] OnDoneLoading sync enabled: 0
+2026-05-20 03:22:10.712: [INFO] OnDoneLoading sync enabled: 0
+2026-05-20 03:22:11.311: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-05-20 03:22:11.686: [INFO] VisibilityChanged: 0
+2026-05-20 03:22:13.484: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-05-20 03:22:13.487: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-05-20 03:22:13.489: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-05-20 03:22:13.492: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-05-20 03:22:13.494: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-05-20 03:22:13.497: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-05-20 03:22:13.500: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 5
+2026-05-20 03:22:13.503: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 5
+2026-05-20 03:22:17.292: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 5
+2026-05-20 03:22:17.299: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 5
+2026-05-20 03:22:17.575: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 5
+2026-05-20 03:22:17.576: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 6
+2026-05-20 03:22:17.815: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 6
+2026-05-20 03:22:17.817: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 6
+2026-05-20 03:22:17.819: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 6
+2026-05-20 03:22:17.822: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 6
+2026-05-20 03:22:17.984: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 6
+2026-05-20 03:22:17.986: [INFO] Sync initialization duration: ZERO
+2026-05-20 03:22:19.735: [INFO] BookmarkNodeAdded, ABU: 0
+2026-05-20 03:22:19.736: [INFO] BookmarkNodeAdded, ABU: 0
+2026-05-20 03:22:19.737: [INFO] BookmarkNodeAdded, ABU: 0
+2026-05-20 03:22:19.738: [INFO] BookmarkNodeAdded, ABU: 0
+2026-05-20 03:22:19.739: [INFO] BookmarkNodeAdded, ABU: 0
+2026-05-20 03:22:19.741: [INFO] BookmarkNodeAdded, ABU: 0
+2026-05-20 03:22:19.743: [INFO] BookmarkNodeAdded, ABU: 0
+2026-05-20 03:22:19.744: [INFO] BookmarkNodeAdded, ABU: 0
+2026-05-20 03:22:19.745: [INFO] BookmarkNodeAdded, ABU: 0
+2026-05-20 03:22:19.746: [INFO] BookmarkNodeAdded, ABU: 0
+2026-05-20 03:22:19.747: [INFO] BookmarkNodeAdded, ABU: 0
+2026-05-20 03:22:19.749: [INFO] BookmarkNodeAdded, ABU: 0
+2026-05-20 03:24:28.321: [INFO] VisibilityChanged: 0
+2026-05-20 03:24:28.435: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-05-20 03:24:28.435: [INFO] OnDoneLoading sync enabled: 1
+2026-05-20 03:24:29.060: [INFO] Sync initialization duration: 70ms
+2026-05-20 03:25:39.414: [INFO] VisibilityChanged: 0
+2026-05-20 03:25:39.532: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-05-20 03:25:39.532: [INFO] OnDoneLoading sync enabled: 1
+2026-05-20 03:25:40.175: [INFO] Sync initialization duration: 57ms
+2026-05-20 03:27:48.828: [INFO] VisibilityChanged: 0
+2026-05-20 03:27:48.957: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-05-20 03:27:48.957: [INFO] OnDoneLoading sync enabled: 1
+2026-05-20 03:27:50.509: [INFO] Sync initialization duration: 64ms

@@ -1,0 +1,6 @@
+2026/05/19-21:25:44.354 3a28 Reusing MANIFEST C:\Users\Angel\Downloads\AAF_work\google_profile\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
+2026/05/19-21:25:44.359 3a28 Recovering log #10
+2026/05/19-21:25:44.367 3a28 Reusing old log C:\Users\Angel\Downloads\AAF_work\google_profile\Default\EdgeCoupons/coupons_data.db/000010.log 
+2026/05/19-21:25:44.613 c0c Level-0 table #14: started
+2026/05/19-21:25:44.618 c0c Level-0 table #14: 682628 bytes OK
+2026/05/19-21:25:44.624 c0c Delete type=0 #10

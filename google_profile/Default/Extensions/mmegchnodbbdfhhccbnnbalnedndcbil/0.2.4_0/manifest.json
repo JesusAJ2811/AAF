@@ -1,0 +1,31 @@
+{
+   "action": {
+      "default_popup": "/data/popup/index.html"
+   },
+   "background": {
+      "service_worker": "worker.js"
+   },
+   "commands": {
+      "_execute_action": {
+      }
+   },
+   "default_locale": "en",
+   "description": "__MSG_description__",
+   "homepage_url": "https://webextension.org/listing/cookie-editor.html",
+   "host_permissions": [ "*://*/*" ],
+   "icons": {
+      "128": "/data/icons/128.png",
+      "16": "/data/icons/16.png",
+      "256": "/data/icons/256.png",
+      "32": "/data/icons/32.png",
+      "48": "/data/icons/48.png",
+      "512": "/data/icons/512.png",
+      "64": "/data/icons/64.png"
+   },
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAl6qDjI2OpUha1K5YGXcb3CWyUaug4TUShIbZ0AplqBMD8Lu4RJr2jCcd4gsEjm1g/VcqVlVb5Yvx2r/zhRHVhwsbwFbaz2F2QALsUebChLfzdA3kWAjcXfbVCMlrzdO9U/lBAcp1CnILGpPWwpJlVYi52QdVZy1fnNUhFz+JHGdZMsKVsTg5M8T4sIf2eSKNX0aNYhFza9HQpJBz1ApxK+EQF7Gc2hMtCFyCPFjpaXw9vdQJdB5YXEgy33A7dbpIFAimDkLMN0c0EZTZXZze0UHE0Z0NZXYpq1/VQNDqWfsjo/BCiDNRvMU3BQnyRkCaOIaoAQzMTb7jB11znddeLQIDAQAB",
+   "manifest_version": 3,
+   "name": "CookieManager - Cookie Editor",
+   "permissions": [ "cookies", "storage", "scripting", "contextMenus" ],
+   "update_url": "https://edge.microsoft.com/extensionwebstorebase/v1/crx",
+   "version": "0.2.4"
+}

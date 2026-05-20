@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Resultado · AAF{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="page-title mb-0">Resultado</h2>
+    <a href="{{ url_for('index') }}" class="btn btn-sm btn-outline-secondary">← Dashboard</a>
+  </div>
+
+  <div class="mb-3 text-muted small">
+    Sesión #{{ session.id }} ·
+    <span class="status-badge status-{{ session.status }}">{{ session.status }}</span>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="card-aaf">
+        <div class="card-header-aaf"><strong>Resumen</strong></div>
+        <div class="p-3">
+          <p class="mb-2"><strong>URL del formulario:</strong><br>
+            <a href="{{ session.form_url }}" target="_blank" rel="noopener">{{ session.form_url }}</a></p>
+          {% if session.execution_url %}
+            <p class="mb-2"><strong>URL de respuesta:</strong><br>
+              <a href="{{ session.execution_url }}" target="_blank" rel="noopener">{{ session.execution_url }}</a></p>
+          {% endif %}
+          {% if session.error_message %}
+            <div class="alert alert-danger mt-2">
+              <strong>Error:</strong> {{ session.error_message }}
+            </div>
+          {% endif %}
+          {% if session.completed_at %}
+            <p class="text-muted small mb-0">Completada: {{ session.completed_at.strftime('%Y-%m-%d %H:%M') }}</p>
+          {% endif %}
+        </div>
+      </div>
+
+      {% if session.execution_log %}
+      <div class="card-aaf mt-3">
+        <div class="card-header-aaf"><strong>Log de ejecución</strong></div>
+        <div class="p-3">
+          <pre class="log-console" style="white-space:pre-wrap;max-height:400px;overflow:auto">{{ session.execution_log }}</pre>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="col-lg-5">
+      {% if session.screenshot_path %}
+      <div class="card-aaf">
+        <div class="card-header-aaf"><strong>Captura final</strong></div>
+        <div class="p-3">
+          <img src="{{ url_for('static', filename='screenshots/' + session.screenshot_path.split('/')[-1]) }}"
+               class="img-fluid rounded border" alt="screenshot">
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="d-grid gap-2 mt-3">
+        <a href="{{ url_for('new_session') }}" class="btn btn-aaf-primary">Nueva automatización</a>
+        <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">Volver al dashboard</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

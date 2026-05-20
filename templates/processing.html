@@ -1,0 +1,587 @@
+{% extends "base.html" %}
+{% block title %}Procesar formulario · AAF{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="page-title mb-0">Procesar formulario</h2>
+    <a href="{{ url_for('index') }}" class="btn btn-sm btn-outline-secondary">← Dashboard</a>
+  </div>
+
+  <div class="mb-2 text-muted small">
+    Sesión #{{ session.id }} · <a href="{{ session.form_url }}" target="_blank" rel="noopener">{{ session.form_url }}</a>
+  </div>
+
+  <!-- Stepper -->
+  <div class="stepper d-flex gap-3 mb-4">
+    <div class="sdot done" data-step="1"><span class="num">1</span> Analizar</div>
+    <div class="sdot" data-step="2"><span class="num">2</span> Fuente de datos</div>
+    <div class="sdot" data-step="3"><span class="num">3</span> Preview</div>
+    <div class="sdot" data-step="4"><span class="num">4</span> Ejecutar</div>
+  </div>
+
+  <!-- STEP 1: ANALYZE -->
+  <section id="step1" class="card-aaf mb-4">
+    <div class="card-header-aaf">
+      <strong>1 · Análisis del formulario</strong>
+      <span id="analyze-status" class="status-badge status-pending ms-2">esperando…</span>
+    </div>
+    <div class="p-3">
+      <div id="analyze-log" class="log-console mb-3" style="min-height:60px"></div>
+      <div id="fields-summary" class="d-none">
+        <div class="mb-2">
+          <strong id="fields-count">0</strong> campos detectados
+          <span class="text-muted small" id="fields-platform"></span>
+        </div>
+        <div id="fields-badges" class="d-flex flex-wrap gap-2"></div>
+      </div>
+      <button id="btn-reanalyze" class="btn btn-sm btn-outline-secondary mt-2 d-none">Reanalizar</button>
+    </div>
+  </section>
+
+  <!-- STEP 2: DATA SOURCE -->
+  <section id="step2" class="card-aaf mb-4 d-none">
+    <div class="card-header-aaf">
+      <strong>2 · Fuente de datos</strong>
+    </div>
+    <div class="p-3">
+      <div class="row g-3 mb-3">
+        <div class="col-md-4">
+          <div class="mode-card" data-mode="ai">
+            <div class="mode-title">🤖 Generar con IA</div>
+            <div class="mode-desc">La IA inventa respuestas a partir de un perfil/persona</div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mode-card" data-mode="docs">
+            <div class="mode-title">📄 Subir documentos</div>
+            <div class="mode-desc">PDF, DOCX, JPG/PNG; se extrae texto y se mapean campos</div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="mode-card" data-mode="web">
+            <div class="mode-title">🌐 URL</div>
+            <div class="mode-desc">Página web/Drive/Dropbox de donde sacar los datos</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel: AI -->
+      <div id="panel-ai" class="mode-panel d-none">
+        <label class="form-label">Perfil / persona</label>
+        <textarea id="persona" class="form-control" rows="4" placeholder="Ej: Soy Juan, 24 años, estudiante de ingeniería en Bogotá, me gusta el cine y los videojuegos…"></textarea>
+        <label class="form-label mt-3">Contexto del formulario (opcional)</label>
+        <input id="form-context" class="form-control" placeholder="Ej: Encuesta de hábitos para una tarea universitaria">
+      </div>
+
+      <!-- Panel: DOCS -->
+      <div id="panel-docs" class="mode-panel d-none">
+        <label class="form-label">Subir archivos</label>
+        <input type="file" id="source-files" class="form-control" multiple
+               accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg,.webp">
+        <div class="form-text">Acepta PDF, DOC, DOCX, TXT, JPG, PNG. Múltiples archivos permitidos.</div>
+        <div id="files-list" class="mt-2"></div>
+      </div>
+
+      <!-- Panel: WEB -->
+      <div id="panel-web" class="mode-panel d-none">
+        <label class="form-label">URL de la información</label>
+        <input id="info-url" class="form-control" placeholder="https://drive.google.com/… o https://…">
+        <div class="form-text">Soporta Google Drive, Dropbox y páginas HTML públicas.</div>
+      </div>
+
+      <!-- Repetitions -->
+      <div class="mt-4 pt-3 border-top">
+        <label class="form-label"><strong>Repeticiones</strong></label>
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-outline-secondary" id="rep-minus" type="button">−</button>
+          <input id="repetitions" class="form-control text-center" style="max-width:90px" type="number" min="1" max="200" value="1">
+          <button class="btn btn-outline-secondary" id="rep-plus" type="button">+</button>
+          <span class="text-muted small ms-2">veces que se llenará el formulario</span>
+        </div>
+        <div id="rep-distinct-wrap" class="form-check mt-2 d-none">
+          <input class="form-check-input" type="checkbox" id="rep-distinct" checked>
+          <label class="form-check-label" for="rep-distinct">Generar respuestas distintas en cada repetición</label>
+        </div>
+      </div>
+
+      <div class="mt-4 d-flex gap-2">
+        <button id="btn-step2-back" class="btn btn-outline-secondary">← Atrás</button>
+        <button id="btn-step2-next" class="btn btn-aaf-primary ms-auto" disabled>Extraer datos y mapear →</button>
+      </div>
+      <div id="step2-log" class="log-console mt-3 d-none"></div>
+    </div>
+  </section>
+
+  <!-- STEP 3: PREVIEW -->
+  <section id="step3" class="card-aaf mb-4 d-none">
+    <div class="card-header-aaf d-flex justify-content-between align-items-center">
+      <strong>3 · Preview y edición</strong>
+      <span class="small text-muted">
+        <span id="filled-count">0</span> llenados / <span id="empty-count">0</span> vacíos
+      </span>
+    </div>
+    <div class="p-3">
+      <div id="rep-banner" class="alert alert-info d-none">
+        Se ejecutará <strong id="rep-banner-n">1</strong> vez(es). Editás aquí la primera ejecución; las repeticiones se generan automáticamente.
+      </div>
+
+      <div id="empty-warning" class="alert alert-warning d-none d-flex justify-content-between align-items-center">
+        <span>Hay <strong id="empty-warning-n">0</strong> campos vacíos.</span>
+        <button id="btn-aifill" class="btn btn-sm btn-aaf-primary">Rellenar vacíos con IA</button>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-aaf align-middle">
+          <thead>
+            <tr>
+              <th style="width:35%">Pregunta</th>
+              <th style="width:12%">Tipo</th>
+              <th>Valor</th>
+              <th style="width:90px">Confianza</th>
+            </tr>
+          </thead>
+          <tbody id="mapping-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="d-flex gap-2 mt-3">
+        <button id="btn-step3-back" class="btn btn-outline-secondary">← Atrás</button>
+        <button id="btn-step3-next" class="btn btn-aaf-primary ms-auto">Ejecutar →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4: EXECUTE -->
+  <section id="step4" class="card-aaf mb-4 d-none">
+    <div class="card-header-aaf">
+      <strong>4 · Ejecución</strong>
+      <span id="exec-status" class="status-badge status-pending ms-2">listo</span>
+    </div>
+    <div class="p-3">
+      <div id="exec-progress-wrap" class="d-none mb-3">
+        <div class="d-flex justify-content-between small text-muted mb-1">
+          <span>Progreso</span>
+          <span><span id="exec-done">0</span> / <span id="exec-total">1</span></span>
+        </div>
+        <div class="progress" style="height:10px">
+          <div id="exec-bar" class="progress-bar bg-success" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div id="exec-log" class="log-console mb-3" style="min-height:200px"></div>
+
+      <div id="exec-screenshot" class="d-none mt-3">
+        <div class="small text-muted mb-1">Captura final</div>
+        <img id="exec-screenshot-img" class="img-fluid rounded border" alt="screenshot">
+      </div>
+
+      <div id="exec-result" class="d-none mt-3"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+  // ---- Globals (FIX bug #13: clean syntax, no broken quotes) ----
+  const SESSION_ID = {{ session.id }};
+  const CSRF = (document.querySelector('meta[name="csrf-token"]') || {}).content || "";
+
+  const state = {
+    fields: [],
+    mappings: [],
+    mode: null,
+    repetitions: 1,
+    repDistinct: true,
+    cloneIds: []
+  };
+
+  // ---- Helpers ----
+  const $ = (sel) => document.querySelector(sel);
+  const $$ = (sel) => document.querySelectorAll(sel);
+
+  function log(target, msg, level) {
+    const el = (typeof target === "string") ? $(target) : target;
+    if (!el) return;
+    const line = document.createElement("div");
+    line.className = "log-line log-" + (level || "info");
+    const t = new Date().toLocaleTimeString();
+    line.textContent = "[" + t + "] " + msg;
+    el.appendChild(line);
+    el.scrollTop = el.scrollHeight;
+  }
+
+  function setStep(n) {
+    $$(".sdot").forEach((d) => {
+      const s = parseInt(d.dataset.step, 10);
+      d.classList.toggle("done", s <= n);
+      d.classList.toggle("active", s === n);
+    });
+    [1, 2, 3, 4].forEach((i) => {
+      const sec = $("#step" + i);
+      if (sec) sec.classList.toggle("d-none", i > n);
+    });
+  }
+
+  // FIX bug #4 + #12: CSRF token in headers, parse errors safely
+  async function jpost(url, body) {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRFToken": CSRF,
+        "X-Requested-With": "XMLHttpRequest"
+      },
+      body: JSON.stringify(body || {})
+    });
+    const text = await res.text();
+    let data = null;
+    try { data = JSON.parse(text); } catch (_) {
+      throw new Error("Respuesta no-JSON (HTTP " + res.status + "): " + text.slice(0, 200));
+    }
+    if (!res.ok) throw new Error(data && data.error ? data.error : ("HTTP " + res.status));
+    return data;
+  }
+
+  async function fpost(url, formData) {
+    formData.append("csrf_token", CSRF);
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "X-CSRFToken": CSRF, "X-Requested-With": "XMLHttpRequest" },
+      body: formData
+    });
+    const text = await res.text();
+    let data = null;
+    try { data = JSON.parse(text); } catch (_) {
+      throw new Error("Respuesta no-JSON (HTTP " + res.status + "): " + text.slice(0, 200));
+    }
+    if (!res.ok) throw new Error(data && data.error ? data.error : ("HTTP " + res.status));
+    return data;
+  }
+
+  async function jget(url) {
+    const res = await fetch(url, { headers: { "X-Requested-With": "XMLHttpRequest" } });
+    const text = await res.text();
+    let data = null;
+    try { data = JSON.parse(text); } catch (_) {
+      throw new Error("Respuesta no-JSON (HTTP " + res.status + ")");
+    }
+    if (!res.ok) throw new Error(data && data.error ? data.error : ("HTTP " + res.status));
+    return data;
+  }
+
+  // ---- STEP 1: ANALYZE ----
+  async function runAnalyze() {
+    $("#analyze-status").textContent = "analizando…";
+    $("#analyze-status").className = "status-badge status-running ms-2";
+    log("#analyze-log", "Abriendo formulario y detectando campos…", "info");
+    try {
+      const data = await jpost("/api/analyze-form/" + SESSION_ID, {});
+      state.fields = data.fields || [];
+      log("#analyze-log", "✓ " + state.fields.length + " campos detectados (" + (data.platform || "?") + ")", "success");
+      $("#fields-summary").classList.remove("d-none");
+      $("#fields-count").textContent = state.fields.length;
+      $("#fields-platform").textContent = " · plataforma: " + (data.platform || "desconocida");
+      const wrap = $("#fields-badges");
+      wrap.innerHTML = "";
+      state.fields.forEach((f) => {
+        const b = document.createElement("span");
+        b.className = "badge badge-info";
+        b.textContent = (f.label || "(sin label)") + " · " + (f.field_type || "?");
+        wrap.appendChild(b);
+      });
+      $("#analyze-status").textContent = "listo";
+      $("#analyze-status").className = "status-badge status-success ms-2";
+      $("#btn-reanalyze").classList.remove("d-none");
+      $("#step2").classList.remove("d-none");
+      setStep(2);
+    } catch (err) {
+      log("#analyze-log", "✗ Error: " + err.message, "error");
+      $("#analyze-status").textContent = "error";
+      $("#analyze-status").className = "status-badge status-error ms-2";
+      $("#btn-reanalyze").classList.remove("d-none");
+    }
+  }
+
+  $("#btn-reanalyze").addEventListener("click", () => {
+    $("#analyze-log").innerHTML = "";
+    $("#fields-summary").classList.add("d-none");
+    runAnalyze();
+  });
+
+  // ---- STEP 2: DATA SOURCE ----
+  $$(".mode-card").forEach((c) => {
+    c.addEventListener("click", () => {
+      $$(".mode-card").forEach((x) => x.classList.remove("selected"));
+      c.classList.add("selected");
+      state.mode = c.dataset.mode;
+      $$(".mode-panel").forEach((p) => p.classList.add("d-none"));
+      $("#panel-" + state.mode).classList.remove("d-none");
+      $("#btn-step2-next").disabled = false;
+      updateRepDistinctVisibility();
+    });
+  });
+
+  function updateRepDistinctVisibility() {
+    const show = state.mode === "ai" && state.repetitions > 1;
+    $("#rep-distinct-wrap").classList.toggle("d-none", !show);
+  }
+
+  $("#rep-minus").addEventListener("click", () => {
+    const v = Math.max(1, parseInt($("#repetitions").value || "1", 10) - 1);
+    $("#repetitions").value = v;
+    state.repetitions = v;
+    updateRepDistinctVisibility();
+  });
+  $("#rep-plus").addEventListener("click", () => {
+    const v = Math.min(200, parseInt($("#repetitions").value || "1", 10) + 1);
+    $("#repetitions").value = v;
+    state.repetitions = v;
+    updateRepDistinctVisibility();
+  });
+  $("#repetitions").addEventListener("change", () => {
+    let v = parseInt($("#repetitions").value || "1", 10);
+    if (isNaN(v) || v < 1) v = 1;
+    if (v > 200) v = 200;
+    $("#repetitions").value = v;
+    state.repetitions = v;
+    updateRepDistinctVisibility();
+  });
+
+  $("#source-files").addEventListener("change", () => {
+    const files = $("#source-files").files;
+    const list = $("#files-list");
+    list.innerHTML = "";
+    for (let i = 0; i < files.length; i++) {
+      const f = files[i];
+      const div = document.createElement("div");
+      div.className = "small text-muted";
+      div.textContent = "📎 " + f.name + " (" + Math.round(f.size / 1024) + " KB)";
+      list.appendChild(div);
+    }
+  });
+
+  $("#btn-step2-back").addEventListener("click", () => setStep(1));
+
+  $("#btn-step2-next").addEventListener("click", async () => {
+    const btn = $("#btn-step2-next");
+    btn.disabled = true;
+    $("#step2-log").classList.remove("d-none");
+    const logEl = $("#step2-log");
+    logEl.innerHTML = "";
+
+    try {
+      // 1) Save config (FormData to support file uploads)
+      log(logEl, "Guardando configuración…", "info");
+      const fd = new FormData();
+      fd.append("fill_mode", state.mode);
+      fd.append("total_repetitions", String(state.repetitions));
+      fd.append("rep_distinct", $("#rep-distinct").checked ? "1" : "0");
+      if (state.mode === "ai") {
+        fd.append("persona_description", $("#persona").value || "");
+        fd.append("form_context", $("#form-context").value || "");
+      } else if (state.mode === "web") {
+        fd.append("info_url", $("#info-url").value || "");
+      } else if (state.mode === "docs") {
+        const files = $("#source-files").files;
+        for (let i = 0; i < files.length; i++) {
+          fd.append("source_files", files[i]);
+        }
+      }
+      await fpost("/api/update-session-config/" + SESSION_ID, fd);
+      log(logEl, "✓ Configuración guardada", "success");
+
+      // 2) Extract data
+      log(logEl, "Extrayendo datos…", "info");
+      const ext = await jpost("/api/extract-data/" + SESSION_ID, {});
+      log(logEl, "✓ Datos extraídos (" + (ext.chars || 0) + " caracteres)", "success");
+
+      // 3) Map fields
+      log(logEl, "Mapeando campos con IA…", "info");
+      const mp = await jpost("/api/map-fields/" + SESSION_ID, {});
+      state.mappings = mp.mappings || [];
+      log(logEl, "✓ Mapeo completo: " + state.mappings.length + " campos", "success");
+
+      // 4) Show preview
+      renderPreview();
+      $("#step3").classList.remove("d-none");
+      setStep(3);
+    } catch (err) {
+      log(logEl, "✗ Error: " + err.message, "error");
+      btn.disabled = false;
+    }
+  });
+
+  // ---- STEP 3: PREVIEW ----
+  function renderPreview() {
+    const tbody = $("#mapping-tbody");
+    tbody.innerHTML = "";
+    let filled = 0, empty = 0;
+
+    state.mappings.forEach((m, idx) => {
+      const tr = document.createElement("tr");
+      tr.dataset.campoId = m.campo_id;
+
+      const tdQ = document.createElement("td");
+      tdQ.textContent = m.label || m.campo_id;
+      tr.appendChild(tdQ);
+
+      const tdT = document.createElement("td");
+      tdT.innerHTML = '<span class="badge badge-info">' + (m.field_type || "text") + '</span>';
+      tr.appendChild(tdT);
+
+      const tdV = document.createElement("td");
+      const opts = m.options || [];
+      const val = m.valor || "";
+      if (opts.length > 0) {
+        const sel = document.createElement("select");
+        sel.className = "form-select form-select-sm";
+        const blank = document.createElement("option");
+        blank.value = ""; blank.textContent = "— (vacío) —";
+        sel.appendChild(blank);
+        opts.forEach((o) => {
+          const op = document.createElement("option");
+          op.value = o; op.textContent = o;
+          if (o === val) op.selected = true;
+          sel.appendChild(op);
+        });
+        sel.addEventListener("change", () => updateMapping(idx, sel.value));
+        tdV.appendChild(sel);
+      } else {
+        const inp = document.createElement("input");
+        inp.type = "text"; inp.className = "form-control form-control-sm";
+        inp.value = val;
+        inp.addEventListener("change", () => updateMapping(idx, inp.value));
+        tdV.appendChild(inp);
+      }
+      tr.appendChild(tdV);
+
+      const tdC = document.createElement("td");
+      const conf = m.confidence || 0;
+      let dot = "⚪";
+      if (conf >= 0.8) dot = "🟢";
+      else if (conf >= 0.5) dot = "🟡";
+      tdC.innerHTML = dot + " <span class='small text-muted'>" + Math.round(conf * 100) + "%</span>";
+      tr.appendChild(tdC);
+
+      tbody.appendChild(tr);
+      if ((val || "").trim()) filled++; else empty++;
+    });
+
+    $("#filled-count").textContent = filled;
+    $("#empty-count").textContent = empty;
+
+    // FIX bug #8: only show AI-fill button when there ARE empties (and user already has docs/url/persona)
+    $("#empty-warning").classList.toggle("d-none", empty === 0);
+    $("#empty-warning-n").textContent = empty;
+
+    const reps = state.repetitions;
+    $("#rep-banner").classList.toggle("d-none", reps <= 1);
+    $("#rep-banner-n").textContent = reps;
+  }
+
+  async function updateMapping(idx, value) {
+    const m = state.mappings[idx];
+    m.valor = value;
+    try {
+      await jpost("/api/update-mapping/" + SESSION_ID, { campo_id: m.campo_id, valor: value });
+    } catch (err) {
+      console.error(err);
+    }
+    // recount
+    let filled = 0, empty = 0;
+    state.mappings.forEach((mm) => { if ((mm.valor || "").trim()) filled++; else empty++; });
+    $("#filled-count").textContent = filled;
+    $("#empty-count").textContent = empty;
+    $("#empty-warning").classList.toggle("d-none", empty === 0);
+    $("#empty-warning-n").textContent = empty;
+  }
+
+  $("#btn-aifill").addEventListener("click", async () => {
+    const btn = $("#btn-aifill");
+    btn.disabled = true;
+    btn.textContent = "Rellenando…";
+    try {
+      const r = await jpost("/api/ai-fill-preview/" + SESSION_ID, {});
+      state.mappings = r.mappings || state.mappings;
+      renderPreview();
+    } catch (err) {
+      alert("Error: " + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Rellenar vacíos con IA";
+    }
+  });
+
+  $("#btn-step3-back").addEventListener("click", () => setStep(2));
+
+  $("#btn-step3-next").addEventListener("click", async () => {
+    $("#step4").classList.remove("d-none");
+    setStep(4);
+    await runExecute();
+  });
+
+  // ---- STEP 4: EXECUTE ----
+  async function runExecute() {
+    const reps = state.repetitions;
+    $("#exec-status").textContent = "ejecutando…";
+    $("#exec-status").className = "status-badge status-running ms-2";
+    $("#exec-progress-wrap").classList.toggle("d-none", reps <= 1);
+    $("#exec-total").textContent = reps;
+    $("#exec-done").textContent = "0";
+    $("#exec-bar").style.width = "0%";
+
+    try {
+      // Clone sessions for repetitions > 1
+      state.cloneIds = [SESSION_ID];
+      if (reps > 1) {
+        log("#exec-log", "Generando " + (reps - 1) + " repeticiones adicionales…", "info");
+        for (let i = 1; i < reps; i++) {
+          const r = await jpost("/api/clone-session/" + SESSION_ID, {
+            regenerate: state.mode === "ai" && $("#rep-distinct").checked
+          });
+          if (r && r.new_session_id) state.cloneIds.push(r.new_session_id);
+        }
+        log("#exec-log", "✓ Repeticiones listas", "success");
+      }
+
+      let done = 0;
+      for (const sid of state.cloneIds) {
+        log("#exec-log", "▶ Ejecutando sesión #" + sid + "…", "info");
+        try {
+          const res = await jpost("/api/execute/" + sid, {});
+          (res.log || []).forEach((line) => log("#exec-log", line, "info"));
+          if (res.screenshot_url) {
+            $("#exec-screenshot").classList.remove("d-none");
+            $("#exec-screenshot-img").src = res.screenshot_url + "?t=" + Date.now();
+          }
+          if (res.success) log("#exec-log", "✓ Sesión #" + sid + " completada", "success");
+          else log("#exec-log", "⚠ Sesión #" + sid + ": " + (res.error || "sin éxito"), "warning");
+        } catch (err) {
+          log("#exec-log", "✗ Sesión #" + sid + " falló: " + err.message, "error");
+        }
+        done++;
+        $("#exec-done").textContent = done;
+        $("#exec-bar").style.width = Math.round((done / reps) * 100) + "%";
+      }
+
+      $("#exec-status").textContent = "completado";
+      $("#exec-status").className = "status-badge status-success ms-2";
+      $("#exec-result").classList.remove("d-none");
+      $("#exec-result").innerHTML =
+        '<div class="alert alert-success">Automatización completada (' + done + '/' + reps + ').' +
+        ' <a href="/result/' + SESSION_ID + '" class="alert-link">Ver detalle</a>' +
+        ' · <a href="/" class="alert-link">Volver al dashboard</a></div>';
+    } catch (err) {
+      log("#exec-log", "✗ Error general: " + err.message, "error");
+      $("#exec-status").textContent = "error";
+      $("#exec-status").className = "status-badge status-error ms-2";
+    }
+  }
+
+  // ---- INIT ----
+  document.addEventListener("DOMContentLoaded", () => {
+    setStep(1);
+    runAnalyze();
+  });
+</script>
+{% endblock %}

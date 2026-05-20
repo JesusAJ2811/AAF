@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Nueva sesión · AAF{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <h2 class="page-title">Nueva automatización</h2>
+      <p class="text-muted">Pegá la URL del formulario que querés llenar. Soportamos Google Forms y formularios HTML estándar.</p>
+
+      <div class="card-aaf p-4 mt-3">
+        <form method="POST" action="{{ url_for('create_session') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+          <label class="form-label" for="form_url"><strong>URL del formulario</strong></label>
+          <input type="url" id="form_url" name="form_url" class="form-control" required
+                 placeholder="https://docs.google.com/forms/d/e/…/viewform">
+          <div class="form-text">Ejemplos: Google Forms, formularios de Facebook, encuestas con HTML público.</div>
+
+          <div class="d-flex gap-2 mt-4">
+            <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-aaf-primary ms-auto">Analizar formulario →</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="mt-4 text-muted small">
+        Tras analizar, vas a elegir la fuente de datos (IA, documentos o URL),
+        revisar el preview y ejecutar.
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

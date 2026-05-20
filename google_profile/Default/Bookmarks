@@ -1,0 +1,192 @@
+{
+   "checksum": "71734920e5919d377141f069cfb5d389",
+   "roots": {
+      "bookmark_bar": {
+         "children": [ {
+            "date_added": "13313258973742597",
+            "date_last_used": "13359510284714666",
+            "guid": "84f15460-81da-4be8-bc29-3b43a3b81718",
+            "id": "7",
+            "name": "phpMyAdmin",
+            "show_icon": false,
+            "source": "sync",
+            "type": "url",
+            "url": "http://localhost/phpmyadmin/",
+            "visit_count": 0
+         }, {
+            "date_added": "13366151866494854",
+            "date_last_used": "13374628368068421",
+            "guid": "075290cd-2df5-4b7b-bdce-0bb6fcec55f0",
+            "id": "8",
+            "meta_info": {
+               "power_bookmark_meta": ""
+            },
+            "name": "Meet - cyi-bfwj-czb",
+            "show_icon": false,
+            "source": "sync",
+            "type": "url",
+            "url": "https://meet.google.com/cyi-bfwj-czb",
+            "visit_count": 2
+         }, {
+            "date_added": "13368258005034474",
+            "date_last_used": "13375567974351225",
+            "guid": "1e83f78f-9bec-4325-b701-248cf508aa38",
+            "id": "9",
+            "meta_info": {
+               "power_bookmark_meta": ""
+            },
+            "name": "e ",
+            "show_icon": false,
+            "source": "sync",
+            "type": "url",
+            "url": "https://web.whatsapp.com/",
+            "visit_count": 4
+         }, {
+            "date_added": "13374825694750276",
+            "date_last_used": "0",
+            "guid": "175b1c95-1fec-4ca7-86fc-2e6ce7e37d50",
+            "id": "10",
+            "meta_info": {
+               "power_bookmark_meta": ""
+            },
+            "name": "ame ",
+            "show_icon": false,
+            "source": "sync",
+            "type": "url",
+            "url": "https://chatgpt.com/c/67231071-1578-800b-a581-3a8151c3476c",
+            "visit_count": 1
+         }, {
+            "date_added": "13407302705753903",
+            "date_last_used": "0",
+            "guid": "58cd8692-af71-4149-bdc3-2af5d8d82873",
+            "id": "11",
+            "name": "Recibidos (5.592) - 20030127@itesa.edu.mx - Correo de ITESA",
+            "show_icon": false,
+            "source": "sync",
+            "type": "url",
+            "url": "https://mail.google.com/mail/u/1/#inbox",
+            "visit_count": 1
+         }, {
+            "date_added": "13407311253254719",
+            "date_last_used": "0",
+            "guid": "5d63add2-06df-461f-95c3-70254d616fc2",
+            "id": "12",
+            "name": "configuraciones - Documentos de Google",
+            "show_icon": false,
+            "source": "sync",
+            "type": "url",
+            "url": "https://docs.google.com/document/d/1auXMVhBnpkA1i1QjFWqjg2-w_jnMS5i6P23PYz-X01A/edit?pli=1&tab=t.0",
+            "visit_count": 1
+         }, {
+            "date_added": "13413673861616132",
+            "date_last_used": "0",
+            "guid": "581d6882-1d7c-4097-858c-716bc38bcda5",
+            "id": "13",
+            "name": "Arduino - Board Description",
+            "show_icon": false,
+            "source": "sync",
+            "type": "url",
+            "url": "https://www.tutorialspoint.com/arduino/arduino_board_description.htm",
+            "visit_count": 1
+         }, {
+            "date_added": "13413674017296306",
+            "date_last_used": "0",
+            "guid": "6530dd8c-9068-4a29-a2e2-c450b4367e7a",
+            "id": "14",
+            "name": "digitalRead() | Arduino Documentation",
+            "show_icon": false,
+            "source": "sync",
+            "type": "url",
+            "url": "https://docs.arduino.cc/language-reference/en/functions/digital-io/digitalread/",
+            "visit_count": 1
+         }, {
+            "date_added": "13414191122822329",
+            "date_last_used": "0",
+            "guid": "f3b1e508-947d-49a0-a9b3-2210c2310f37",
+            "id": "15",
+            "name": "Install SQL Server Data Tools (SSDT) - SQL Server Data Tools (SSDT) | Microsoft Learn",
+            "show_icon": false,
+            "source": "sync",
+            "type": "url",
+            "url": "https://learn.microsoft.com/en-us/sql/ssdt/download-sql-server-data-tools-ssdt?view=sql-server-ver17&tabs=vs2022",
+            "visit_count": 1
+         }, {
+            "date_added": "13415758993342787",
+            "date_last_used": "0",
+            "guid": "65001f14-4f86-4ace-b2b1-65e969a52d09",
+            "id": "16",
+            "name": "chuynorris.somee.com/api/Persona/1",
+            "show_icon": false,
+            "source": "sync",
+            "type": "url",
+            "url": "http://chuynorris.somee.com/api/Persona/1",
+            "visit_count": 1
+         }, {
+            "date_added": "13417315329265377",
+            "date_last_used": "0",
+            "guid": "fb20d977-8e27-4083-b79d-b5c24f273689",
+            "id": "17",
+            "name": "File Manager",
+            "show_icon": false,
+            "source": "sync",
+            "type": "url",
+            "url": "https://freeasphosting.net/cp/fileManager.aspx",
+            "visit_count": 1
+         }, {
+            "date_added": "13421536131889949",
+            "date_last_used": "0",
+            "guid": "cc6a9d9b-43eb-44e3-abfa-1c7beac2f75f",
+            "id": "18",
+            "name": "Proyecto_Maqueta_2026_SP - Google Drive",
+            "show_icon": false,
+            "source": "sync",
+            "type": "url",
+            "url": "https://drive.google.com/drive/folders/11n79klwr6Gx_oUAhfjiNhScfk2P7qN9s",
+            "visit_count": 1
+         } ],
+         "date_added": "13423720930378296",
+         "date_last_used": "0",
+         "date_modified": "13421536131889949",
+         "guid": "0bc5d13f-2cba-5d74-951f-3f233fe6c908",
+         "id": "1",
+         "name": "Barra de favoritos",
+         "source": "unknown",
+         "type": "folder"
+      },
+      "other": {
+         "children": [  ],
+         "date_added": "13423720930378296",
+         "date_last_used": "0",
+         "date_modified": "0",
+         "guid": "82b081ec-3dd3-529c-8475-ab6c344590dd",
+         "id": "2",
+         "name": "Otros favoritos",
+         "source": "unknown",
+         "type": "folder"
+      },
+      "synced": {
+         "children": [  ],
+         "date_added": "13423720930378296",
+         "date_last_used": "0",
+         "date_modified": "0",
+         "guid": "4cf2e351-0e85-532b-bb37-df045d8f8d0f",
+         "id": "3",
+         "name": "Favoritos móviles",
+         "source": "unknown",
+         "type": "folder"
+      },
+      "workspaces_v2": {
+         "children": [  ],
+         "date_added": "13423720930378296",
+         "date_last_used": "0",
+         "date_modified": "0",
+         "guid": "75aa6670-344f-549d-b742-660f029506ab",
+         "id": "5",
+         "name": "Áreas de trabajo",
+         "source": "unknown",
+         "type": "folder"
+      }
+   },
+   "sync_metadata": "CjEKDgiIgQISCBan+EKeAQAAEgAqGGhuU0g1eHhSSnJsVGhRNkxVbFVxZVE9PUgDoAYKEq0BCBESqAEKHGJVczhtcFlTUTRmNGlCNmgxeWpDY203bEtYQT0SJGZiMjBkOTc3LThlMjctNDA4My1iNzlkLWI1YzI0ZjI3MzY4ORgAIAAoADDxhuiszDM4lYvorMwzQJWL6KzMM0ocbzBGTGFKVHhTV3lKWTJZUjB1N3pTZ0pZcThBPVofIh3/c25EWTdFODhsL1pXTTl5TXhheEd5YURNbE9jPWUAAAAAwj4CYAUSrQEIDxKoAQocWlhBZFp4QmU3YmNKOGlqRWY1UFNHcS9sY1QwPRIkZjNiMWU1MDgtOTQ3ZC00OWEwLWE5YjMtMjIxMGMyMzEwZjM3GAAgACgAMMbVidvAMzj+6YnbwDNA/umJ28AzShxPL0ZjNXVydTJNeU1NUkxINW00T1NzV0o0a0k9Wh8iHf1UNDJIU295bjRHUktrK3l3cGhCNGhVSXZ2Wkk9ZUT8q7XCPgJgBRKuAQgSEqkBChw1eVJnSG1qNEpwMW4zQmdrWEoxYTB4QTdVaVk9EiRjYzZhOWQ5Yi00M2ViLTQ0ZTMtYWJmYS0xYzdiZWFjMmY3NWYYACAAKAAwoLG5idwzON2xuYncM0DdsbmJ3DNKHElrMDdGbm1jOUJ3ay95YmNOWW1Na0YxMzNBbz1aICIe/7lreWRaNFNPRlltY2pKeXhMaFNUay8yUGoyVTA9ZWpk7hLCPgJgBRKtAQgOEqgBChx2MG5zSnBsc0lVdysrM1p5a3dQNWR3YVF6bGM9EiQ2NTMwZGQ4Yy05MDY4LTRhMjktYTJlMi1jNDUwYjQzNjdlN2EYACAAKAAw1YbA5L4zOKOVwOS+M0CjlcDkvjNKHFFSN3FGc2JyR21RTEJQTUZUUWZxTDRzejJ5UT1aHyId+2dpcksxY2t2MkdiZWlENElTbFo0bTZPbE9RND1lRQ1IlsI+AmAFEo4BCAUSiQEKHHdSQnJaTCs2UEE5YXZLZ2pOUDdKWERMY2Z2cz0SJDZiZTM4N2YyLTk3MTYtNWY3NC05OTFiLWRjNTQ2Yjc5OTVhNBgAIAAoADCHv8yCpTM4hsDMgqUzQIbAzIKlM0ocbm14NjVzUUR2eEk4VGdFZXYrQStudHRvU240PVoAZQAAAADCPgJgABKtAQgNEqgBChx2MlkwNEV4MllybkVIQ0x4dHJFU0FLSkJzeVk9EiQ1ODFkNjg4Mi0xZDdjLTQwOTctODU4Yy03MTZiYzM4YmNkYTUYACAAKAAwlsi25L4zOLLituS+M0Cy4rbkvjNKHFI3QXRXM0NSWmVIUVVMYk5uRXBFUm1QYVBIOD1aHyId9kNMR0ZtQUs0b0JsS1VpSm4yYWZsMlNFUGFiYz1lzgqn4cI+AmAFEq0BCBASqAEKHE9KRkpCOGxRaTU2ZXFQRk9OelI5WnFSZGRlaz0SJDY1MDAxZjE0LTRmODYtNGFjZS1iMmIxLTY1ZTk2OWE1MmQwORgAIAAoADCv89jGxjM49fXYxsYzQPX12MbGM0ocOEdpb0ZOWnBJYlg3cktJaEJUUUtXeDVKdWNZPVofIh3+R1JTZ3VlUWYxZjl3a2wvUmRtZlNMVkozVTJ3PWUAAAAAwj4CYAUSrQEICxKoAQocdng2QlpJNHluQ3kvNGszY2xOSW9LbkZHdDNJPRIkNThjZDg2OTItYWY3MS00MTQ5LWJkYzMtMmFmNWQ4ZDgyODczGAAgACgAMJbvr4jcMzjDy7aGpzNAw8u2hqczShxJR1RSc3lMby9JRGlocjR1SEVzOCtOTHlhTWs9Wh8iHdpHQjVWSnlTNit3b2xGbGRJVTBKN2xiRnhOZ0U9ZV44KFTCPgJgBRKsAQgHEqcBChxta243OXp4RW9OSzNyak1qaHpWNWU2aHdYYWs9EiQ4NGYxNTQ2MC04MWRhLTRiZTgtYmMyOS0zYjQzYTNiODE3MTgYACAAKAAw36nXt+IzOMKF8NrIMEDChfDayDBKHGRINDVPNFUrSFJlWUFFRWt1U1p4dGRsTnUvWT1aHiIcMHY1MHk2RHBvbDhHaUNFOE5EOC9ZZTlybGF3PWWnLXaSwj4CYAUSrQEIChKoAQocRitWUUh6Mk54MHY3MzEvQ1dsWHUyMk8zN2tvPRIkMTc1YjFjOTUtMWZlYy00Y2E3LTg2ZmMtMmU2Y2U3ZTM3ZDUwGAAgACgAMJ7UloiuMjjb1ZaIrjJA29WWiK4yShxWODNneUYwcWpacnN4azBjR2V3dGJGTG5BTnM9Wh8iHbVid2l5Nm12WGdlY2YwdkNHSnBpdDg2THZZek09ZXwtVIDCPgJgBRKsAQgJEqcBChxYQ2U2cjZ1VHBMMVZ3aitxQXlMbkphWWxxZW89EiQxZTgzZjc4Zi05YmVjLTQzMjUtYjcwMS0yNDhjZjUwOGFhMzgYACAAKAAwlc7il+QzOOnausyVMkDp2rrMlTJKHFJJWHAxbFVPUFB0dzYyMjlMU2U1djdkR1hwZz1aHiIcallZTnJRZkpHRTlwS1hGaXJzODZSS0NtdjJzPWUOvYg+wj4CYAUSjgEIAhKJAQocWWNTVG9udkVTUHdxQ3M0TDJjclZodjY4TDk4PRIkMTdmM2U4NDQtODNiNy01ZWJjLWE2MzgtZjViNWIzMGIzZGZhGAAgACgAMLiWpdCxMDjQiqOB7i9A0Iqjge4vShxvUFZraHdCUmJWNjVLQ1dSMitJT05IV29PdTg9WgBlAAAAAMI+AmAAEqwBCAgSpwEKHEQ5TDNhd1RsVnRyNTd5YmhKYWpjR2tDZThKQT0SJDA3NTI5MGNkLTJkZjUtNGI3Yi1iZGNlLTBiYjZmY2VjNTVmMBgAIAAoADDvgZyZjjM46JmW4I0yQOiZluCNMkocWEszbmVJN3VlVXdiKzQzZlFGRG50dFdjVFdZPVoeIhwydEs2aW5FQ3ErbVdzN1hpTnhHV01uRDVQNmM9ZXoSsM7CPgJgBRKOAQgBEokBChx5eEovNmZ2a2VjcjdrcDVFUXpCNHRXTHBkYkU9EiQyMDE1YTY2My02NTc2LTVhZjItODdjOC03ZDUwNGIxMDhlYWYYACAAKAAwuJal0LEwOP+Ko4HuL0D/iqOB7i9KHGFSQ1dMZ2hGOWI1SW5xS0lEdnVKL2p2UWtGYz1aAGUAAAAAwj4CYAASjgEIAxKJAQocbmpnRHU4OGVDcnZYcDg2cEQ3ZkhHY3FGcDg4PRIkMmIxMTk2YTktMTU3MS01NDJkLWI2ZmMtMGVhNjU2YWQyZTllGAAgACgAMLiWpdCxMDiOi6OB7i9Ajoujge4vShx5ek5CMDFjbjU0QTdjUlUwdVQrL1BnbVR0VW89WgBlAAAAAMI+AmAAEq0BCAwSqAEKHFZyTlNxcUIxd0N6M0dkbmtLNjNXK1FndGVFaz0SJDVkNjNhZGQyLTA2ZGYtNDYxZi05NWMzLTcwMjU0ZDYxNmZjMhgAIAAoADC7mbCI3DM47eS/iqczQO3kv4qnM0ocQ3IrSmYvK2l1Lzl5UFRDaXRnWGFUUHF0M1I0PVofIh3tVXErbkF0NWpIbzVoUDU4V2lROWd6LzZVc0JrPWUZYWIbwj4CYAUwADgA",
+   "version": 1
+}

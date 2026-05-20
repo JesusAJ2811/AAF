@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+{% block title %}Preview · AAF{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="page-title mb-0">Preview de respuestas</h2>
+    <a href="{{ url_for('session_process', session_id=session.id) }}" class="btn btn-sm btn-outline-secondary">← Pipeline completo</a>
+  </div>
+  <div class="mb-3 text-muted small">
+    Sesión #{{ session.id }} · <a href="{{ session.form_url }}" target="_blank" rel="noopener">{{ session.form_url }}</a>
+  </div>
+
+  <div class="card-aaf">
+    <div class="card-header-aaf d-flex justify-content-between align-items-center">
+      <strong>Mapeo</strong>
+      <span class="small text-muted"><span id="filled-count">0</span> llenados / <span id="empty-count">0</span> vacíos</span>
+    </div>
+    <div class="p-3">
+      <div id="empty-warning" class="alert alert-warning d-none d-flex justify-content-between align-items-center">
+        <span>Hay <strong id="empty-warning-n">0</strong> campos vacíos.</span>
+        <button id="btn-aifill" class="btn btn-sm btn-aaf-primary">Rellenar vacíos con IA</button>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-aaf align-middle">
+          <thead>
+            <tr>
+              <th style="width:35%">Pregunta</th>
+              <th style="width:12%">Tipo</th>
+              <th>Valor</th>
+              <th style="width:90px">Confianza</th>
+            </tr>
+          </thead>
+          <tbody id="mapping-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="d-flex gap-2 mt-3">
+        <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">Dashboard</a>
+        <button id="btn-execute" class="btn btn-aaf-primary ms-auto">Confirmar y ejecutar →</button>
+      </div>
+
+      <div id="exec-log" class="log-console mt-3 d-none" style="min-height:120px"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const SESSION_ID = {{ session.id }};
+  const CSRF = (document.querySelector('meta[name="csrf-token"]') || {}).content || "";
+  const fields = {{ mappings|tojson|safe }};
+
+  async function jpost(url, body) {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRFToken": CSRF,
+        "X-Requested-With": "XMLHttpRequest"
+      },
+      body: JSON.stringify(body || {})
+    });
+    const text = await res.text();
+    let data = null;
+    try { data = JSON.parse(text); } catch (_) {
+      throw new Error("Respuesta no-JSON (HTTP " + res.status + ")");
+    }
+    if (!res.ok) throw new Error(data && data.error ? data.error : ("HTTP " + res.status));
+    return data;
+  }
+
+  function render() {
+    const tbody = document.getElementById("mapping-tbody");
+    tbody.innerHTML = "";
+    let filled = 0, empty = 0;
+
+    fields.forEach((m, idx) => {
+      const tr = document.createElement("tr");
+      tr.appendChild(td(m.label || m.campo_id));
+      const tdT = document.createElement("td");
+      tdT.innerHTML = '<span class="badge badge-info">' + (m.field_type || "text") + '</span>';
+      tr.appendChild(tdT);
+
+      const tdV = document.createElement("td");
+      const opts = m.options || [];
+      const val = m.valor || "";
+      if (opts.length > 0) {
+        const sel = document.createElement("select");
+        sel.className = "form-select form-select-sm";
+        const blank = document.createElement("option");
+        blank.value = ""; blank.textContent = "— (vacío) —";
+        sel.appendChild(blank);
+        opts.forEach((o) => {
+          const op = document.createElement("option");
+          op.value = o; op.textContent = o;
+          if (o === val) op.selected = true;
+          sel.appendChild(op);
+        });
+        sel.addEventListener("change", () => save(idx, sel.value));
+        tdV.appendChild(sel);
+      } else {
+        const inp = document.createElement("input");
+        inp.type = "text"; inp.className = "form-control form-control-sm";
+        inp.value = val;
+        inp.addEventListener("change", () => save(idx, inp.value));
+        tdV.appendChild(inp);
+      }
+      tr.appendChild(tdV);
+
+      const conf = m.confidence || 0;
+      let dot = "⚪";
+      if (conf >= 0.8) dot = "🟢";
+      else if (conf >= 0.5) dot = "🟡";
+      const tdC = document.createElement("td");
+      tdC.innerHTML = dot + " <span class='small text-muted'>" + Math.round(conf * 100) + "%</span>";
+      tr.appendChild(tdC);
+
+      tbody.appendChild(tr);
+      if ((val || "").trim()) filled++; else empty++;
+    });
+
+    document.getElementById("filled-count").textContent = filled;
+    document.getElementById("empty-count").textContent = empty;
+    const ew = document.getElementById("empty-warning");
+    ew.classList.toggle("d-none", empty === 0);
+    document.getElementById("empty-warning-n").textContent = empty;
+  }
+
+  function td(text) {
+    const e = document.createElement("td");
+    e.textContent = text;
+    return e;
+  }
+
+  async function save(idx, value) {
+    const m = fields[idx];
+    m.valor = value;
+    try {
+      await jpost("/api/update-mapping/" + SESSION_ID, { campo_id: m.campo_id, valor: value });
+    } catch (e) { console.error(e); }
+    render();
+  }
+
+  document.getElementById("btn-aifill").addEventListener("click", async () => {
+    const btn = document.getElementById("btn-aifill");
+    btn.disabled = true;
+    try {
+      const r = await jpost("/api/ai-fill-preview/" + SESSION_ID, {});
+      if (r.mappings) {
+        r.mappings.forEach((nm) => {
+          const f = fields.find((x) => x.campo_id === nm.campo_id);
+          if (f) { f.valor = nm.valor; f.confidence = nm.confidence; }
+        });
+        render();
+      }
+    } catch (e) {
+      alert(e.message);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById("btn-execute").addEventListener("click", async () => {
+    const btn = document.getElementById("btn-execute");
+    btn.disabled = true;
+    const logEl = document.getElementById("exec-log");
+    logEl.classList.remove("d-none");
+    logEl.innerHTML = "";
+    const line = (m, lvl) => {
+      const d = document.createElement("div");
+      d.className = "log-line log-" + (lvl || "info");
+      d.textContent = "[" + new Date().toLocaleTimeString() + "] " + m;
+      logEl.appendChild(d);
+      logEl.scrollTop = logEl.scrollHeight;
+    };
+    line("Ejecutando…", "info");
+    try {
+      const r = await jpost("/api/execute/" + SESSION_ID, {});
+      (r.log || []).forEach((m) => line(m, "info"));
+      if (r.success) {
+        line("✓ Completado", "success");
+        setTimeout(() => { window.location = "/result/" + SESSION_ID; }, 700);
+      } else {
+        line("⚠ " + (r.error || "sin éxito"), "warning");
+        btn.disabled = false;
+      }
+    } catch (e) {
+      line("✗ " + e.message, "error");
+      btn.disabled = false;
+    }
+  });
+
+  document.addEventListener("DOMContentLoaded", render);
+</script>
+{% endblock %}

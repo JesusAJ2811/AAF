@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Error {{ code }} · AAF{% endblock %}
+
+{% block content %}
+<div class="container py-5 text-center">
+  <h1 class="page-title">{{ code }}</h1>
+  <p class="text-muted">{{ message }}</p>
+  <a href="{{ url_for('index') }}" class="btn btn-aaf-primary mt-3">← Volver al dashboard</a>
+</div>
+{% endblock %}
